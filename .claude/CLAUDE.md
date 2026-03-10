@@ -12,7 +12,7 @@
 | Auth | AWS Cognito (JWT, Apple/Google sign-in) |
 | Payments | Stripe (subscriptions) |
 | Push | Firebase Cloud Messaging |
-| AI | Claude API (nudge intelligence, habit correlation) |
+| AI | AWS Bedrock (Claude Haiku) — nudges, insights, correlations |
 | Storage | AWS S3 + CloudFront |
 | CI/CD | GitHub Actions |
 
@@ -61,10 +61,11 @@ Sort Keys:
 ```
 habitflow/
 ├── backend/src/main/java/com/habitflow/
-│   ├── controller/         # HabitController, MoodController, HealthController
-│   ├── service/            # HabitService, MoodService
+│   ├── config/             # DynamoDbConfig, BedrockConfig, SecurityConfig, JacksonConfig
+│   ├── controller/         # HabitController, MoodController, NudgeController, HealthController
+│   ├── service/            # HabitService, MoodService, NudgeService, InsightService
 │   ├── repository/         # DynamoDbRepository (single repo)
-│   ├── model/entity/       # Habit, HabitCompletion, UserProfile, MoodEntry
+│   ├── model/entity/       # Habit, HabitCompletion, UserProfile, MoodEntry, Nudge, Insight
 │   ├── model/dto/          # Request/Response DTOs
 │   ├── model/enums/        # HabitCategory, HabitFrequency, NudgeType, SubscriptionTier
 │   ├── security/           # UserContext (JWT extraction)
@@ -106,6 +107,24 @@ Same architectural patterns, zero interference.
 | GET | `/api/habits/completions/range?startDate=&endDate=` | Get completions range | JWT |
 | POST | `/api/mood` | Log mood entry | JWT |
 | GET | `/api/mood/history?startDate=&endDate=` | Get mood history | JWT |
+| POST | `/api/nudges/generate` | Generate AI smart nudges | JWT (PRO+) |
+| GET | `/api/nudges` | Get nudge history | JWT |
+| POST | `/api/nudges/{id}/acted` | Mark nudge acted on | JWT |
+| POST | `/api/insights/generate` | Generate AI insights | JWT (PREMIUM) |
+| GET | `/api/insights` | Get active insights | JWT |
+| POST | `/api/insights/{id}/dismiss` | Dismiss an insight | JWT |
+
+## AI Architecture (AWS Bedrock)
+
+- **Provider**: AWS Bedrock — uses Lambda IAM role, no API keys needed
+- **Model**: Claude Haiku (`anthropic.claude-3-haiku-20240307-v1:0`)
+- **Config**: `BedrockConfig.java` creates `BedrockRuntimeClient` bean
+- **NudgeService**: Analyzes 14 days of completions + 7 days of moods, sends Québécois French prompt to Claude, parses JSON nudges
+- **InsightService**: Analyzes 30 days of data for correlations/trends, PREMIUM tier only
+- **Nudge types**: SMART_TIMING, STREAK_REMINDER, CORRELATION, SEASONAL, MOOD_AWARE, IDLE_WINDOW
+- **Tier gates**: Smart nudges require PRO+, insights require PREMIUM
+- **Prompts**: Always in Québécois French, instruct Claude to return pure JSON arrays
+- **Error handling**: Bedrock failures return empty lists (graceful degradation)
 
 ## Java Code Style
 
