@@ -1,4 +1,5 @@
 import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -22,22 +23,49 @@ const queryClient = new QueryClient({
   },
 });
 
+const TAB_ICONS: Record<string, string> = {
+  Home: '◉',
+  Mood: '☺',
+  Dashboard: '◎',
+  Settings: '⚙',
+};
+
+function TabIcon({ name, focused }: { name: string; focused: boolean }) {
+  return (
+    <Text style={{ fontSize: 22, color: focused ? '#6366F1' : '#B0B5C3' }}>
+      {TAB_ICONS[name] || '●'}
+    </Text>
+  );
+}
+
 function TabNavigator() {
   return (
     <Tab.Navigator
-      screenOptions={{
+      screenOptions={({ route }) => ({
         headerShown: false,
+        tabBarIcon: ({ focused }) => (
+          <TabIcon name={route.name} focused={focused} />
+        ),
         tabBarActiveTintColor: '#6366F1',
-        tabBarInactiveTintColor: '#9CA3AF',
+        tabBarInactiveTintColor: '#B0B5C3',
         tabBarStyle: {
-          backgroundColor: '#FFF',
-          borderTopColor: '#E5E7EB',
+          backgroundColor: '#FFFFFF',
+          borderTopWidth: 0,
+          elevation: 20,
+          shadowColor: '#6366F1',
+          shadowOpacity: 0.08,
+          shadowRadius: 20,
+          shadowOffset: { width: 0, height: -4 },
           paddingBottom: 8,
-          paddingTop: 8,
+          paddingTop: 10,
           height: 88,
         },
-        tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
-      }}
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '600' as const,
+          marginTop: 2,
+        },
+      })}
     >
       <Tab.Screen
         name="Home"

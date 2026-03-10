@@ -29,7 +29,8 @@
   },
   "habits": {
     "title": "My Habits",
-    "empty": "No habits yet. Add your first one!",
+    "empty": "No habits yet",
+    "emptySubtitle": "Start by adding a habit that matters to you. Even a small one can change your routine!",
     "add": "New Habit",
     "complete": "Complete",
     "completed": "Completed!",
@@ -76,7 +77,8 @@
     "insights": "Insights",
     "moodTrend": "Mood Trend",
     "topHabit": "Most Consistent Habit",
-    "correlation": "{{habit1}} improves your {{habit2}}"
+    "correlation": "{{habit1}} improves your {{habit2}}",
+    "insightsHint": "Keep completing your habits to unlock more AI insights"
   },
   "mood": {
     "title": "How are you feeling?",
@@ -97,6 +99,8 @@
     "language": "Language",
     "subscription": "Subscription",
     "currentPlan": "Current plan: {{plan}}",
+    "general": "General",
+    "preferences": "Preferences",
     "about": "About",
     "logout": "Log out",
     "winterMode": "Winter mode",

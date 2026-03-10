@@ -6,16 +6,18 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
+  ScrollView,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useLogMood } from '../hooks/useQueries';
 
 const MOODS = [
-  { score: 1, emoji: '😫', key: 'mood.terrible' },
-  { score: 2, emoji: '😕', key: 'mood.bad' },
-  { score: 3, emoji: '😐', key: 'mood.okay' },
-  { score: 4, emoji: '😊', key: 'mood.good' },
-  { score: 5, emoji: '🤩', key: 'mood.amazing' },
+  { score: 1, emoji: '😫', key: 'mood.terrible', color: '#EF4444' },
+  { score: 2, emoji: '😕', key: 'mood.bad', color: '#F97316' },
+  { score: 3, emoji: '😐', key: 'mood.okay', color: '#EAB308' },
+  { score: 4, emoji: '😊', key: 'mood.good', color: '#22C55E' },
+  { score: 5, emoji: '🤩', key: 'mood.amazing', color: '#6366F1' },
 ];
 
 export function MoodScreen() {
@@ -26,6 +28,8 @@ export function MoodScreen() {
   const [energy, setEnergy] = useState(3);
   const [stress, setStress] = useState(3);
   const [note, setNote] = useState('');
+
+  const selectedMood = MOODS.find((m) => m.score === score);
 
   const handleSubmit = () => {
     if (score === 0) return;
@@ -48,124 +52,241 @@ export function MoodScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      {/* Header */}
       <Text style={styles.title}>{t('mood.title')}</Text>
+      <Text style={styles.subtitle}>
+        {new Date().toLocaleDateString('fr-CA', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+        })}
+      </Text>
 
-      {/* Mood selector */}
-      <View style={styles.moodRow}>
-        {MOODS.map((mood) => (
-          <TouchableOpacity
-            key={mood.score}
-            style={[styles.moodButton, score === mood.score && styles.moodSelected]}
-            onPress={() => setScore(mood.score)}
-          >
-            <Text style={styles.moodEmoji}>{mood.emoji}</Text>
-            <Text style={[styles.moodLabel, score === mood.score && styles.moodLabelSelected]}>
-              {t(mood.key)}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-
-      {/* Energy slider */}
-      <View style={styles.sliderSection}>
-        <Text style={styles.sliderLabel}>{t('mood.energy')}</Text>
-        <View style={styles.sliderRow}>
-          {[1, 2, 3, 4, 5].map((val) => (
+      {/* Mood selector card */}
+      <View style={styles.card}>
+        <View style={styles.moodRow}>
+          {MOODS.map((mood) => (
             <TouchableOpacity
-              key={val}
-              style={[styles.sliderDot, energy >= val && styles.sliderDotActive]}
-              onPress={() => setEnergy(val)}
+              key={mood.score}
+              style={[
+                styles.moodButton,
+                score === mood.score && {
+                  backgroundColor: mood.color + '15',
+                  borderColor: mood.color,
+                  borderWidth: 2,
+                },
+              ]}
+              onPress={() => setScore(mood.score)}
+              activeOpacity={0.7}
             >
-              <Text style={styles.sliderText}>{val}</Text>
+              <Text
+                style={[
+                  styles.moodEmoji,
+                  score === mood.score && { fontSize: 40 },
+                ]}
+              >
+                {mood.emoji}
+              </Text>
+              <Text
+                style={[
+                  styles.moodLabel,
+                  score === mood.score && {
+                    color: mood.color,
+                    fontWeight: '700',
+                  },
+                ]}
+              >
+                {t(mood.key)}
+              </Text>
             </TouchableOpacity>
           ))}
         </View>
       </View>
 
-      {/* Stress slider */}
-      <View style={styles.sliderSection}>
-        <Text style={styles.sliderLabel}>{t('mood.stress')}</Text>
+      {/* Energy card */}
+      <View style={styles.card}>
+        <View style={styles.cardHeader}>
+          <Text style={styles.cardIcon}>⚡</Text>
+          <Text style={styles.cardTitle}>{t('mood.energy')}</Text>
+        </View>
         <View style={styles.sliderRow}>
           {[1, 2, 3, 4, 5].map((val) => (
             <TouchableOpacity
               key={val}
-              style={[styles.sliderDot, stress >= val && styles.sliderDotStress]}
-              onPress={() => setStress(val)}
+              style={[
+                styles.sliderDot,
+                energy >= val && styles.sliderDotEnergy,
+              ]}
+              onPress={() => setEnergy(val)}
+              activeOpacity={0.7}
             >
-              <Text style={styles.sliderText}>{val}</Text>
+              <Text
+                style={[
+                  styles.sliderText,
+                  energy >= val && styles.sliderTextActive,
+                ]}
+              >
+                {val}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+
+      {/* Stress card */}
+      <View style={styles.card}>
+        <View style={styles.cardHeader}>
+          <Text style={styles.cardIcon}>🧠</Text>
+          <Text style={styles.cardTitle}>{t('mood.stress')}</Text>
+        </View>
+        <View style={styles.sliderRow}>
+          {[1, 2, 3, 4, 5].map((val) => (
+            <TouchableOpacity
+              key={val}
+              style={[
+                styles.sliderDot,
+                stress >= val && styles.sliderDotStress,
+              ]}
+              onPress={() => setStress(val)}
+              activeOpacity={0.7}
+            >
+              <Text
+                style={[
+                  styles.sliderText,
+                  stress >= val && styles.sliderTextActive,
+                ]}
+              >
+                {val}
+              </Text>
             </TouchableOpacity>
           ))}
         </View>
       </View>
 
       {/* Note */}
-      <TextInput
-        style={styles.noteInput}
-        value={note}
-        onChangeText={setNote}
-        placeholder={t('mood.note')}
-        placeholderTextColor="#9CA3AF"
-        multiline
-      />
+      <View style={styles.card}>
+        <TextInput
+          style={styles.noteInput}
+          value={note}
+          onChangeText={setNote}
+          placeholder={t('mood.note')}
+          placeholderTextColor="#9CA3AF"
+          multiline
+        />
+      </View>
 
       {/* Submit */}
       <TouchableOpacity
-        style={[styles.submitButton, score === 0 && { opacity: 0.4 }]}
         onPress={handleSubmit}
         disabled={score === 0 || logMood.isPending}
+        activeOpacity={0.8}
+        style={{ marginBottom: 40 }}
       >
-        <Text style={styles.submitText}>{t('common.save')}</Text>
+        <LinearGradient
+          colors={
+            score > 0
+              ? [selectedMood?.color || '#6366F1', '#818CF8']
+              : ['#D1D5DB', '#D1D5DB']
+          }
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={styles.submitButton}
+        >
+          <Text style={styles.submitText}>{t('common.save')}</Text>
+        </LinearGradient>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F9FAFB', padding: 20, paddingTop: 60 },
-  title: { fontSize: 28, fontWeight: '700', color: '#1F2937', marginBottom: 28 },
-  moodRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 32 },
+  container: {
+    flex: 1,
+    backgroundColor: '#F8F9FF',
+    padding: 20,
+    paddingTop: 64,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '800',
+    color: '#1F2937',
+    letterSpacing: -0.5,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#6B7280',
+    marginTop: 4,
+    marginBottom: 24,
+    textTransform: 'capitalize',
+  },
+  card: {
+    backgroundColor: '#FFF',
+    borderRadius: 20,
+    padding: 20,
+    marginBottom: 14,
+    shadowColor: '#6366F1',
+    shadowOpacity: 0.04,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  cardIcon: { fontSize: 20, marginRight: 8 },
+  cardTitle: { fontSize: 16, fontWeight: '700', color: '#1F2937' },
+  moodRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
   moodButton: {
     alignItems: 'center',
-    padding: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 8,
     borderRadius: 16,
     flex: 1,
-    marginHorizontal: 2,
+    marginHorizontal: 3,
+    borderWidth: 2,
+    borderColor: 'transparent',
   },
-  moodSelected: { backgroundColor: '#EEF2FF' },
-  moodEmoji: { fontSize: 36 },
-  moodLabel: { fontSize: 11, color: '#6B7280', marginTop: 4, textAlign: 'center' },
-  moodLabelSelected: { color: '#6366F1', fontWeight: '700' },
-  sliderSection: { marginBottom: 24 },
-  sliderLabel: { fontSize: 16, fontWeight: '600', color: '#374151', marginBottom: 12 },
-  sliderRow: { flexDirection: 'row', justifyContent: 'space-between' },
+  moodEmoji: { fontSize: 32 },
+  moodLabel: {
+    fontSize: 10,
+    color: '#6B7280',
+    marginTop: 6,
+    textAlign: 'center',
+    fontWeight: '500',
+  },
+  sliderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
   sliderDot: {
-    width: 48,
+    flex: 1,
     height: 48,
-    borderRadius: 24,
-    backgroundColor: '#E5E7EB',
+    borderRadius: 14,
+    backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  sliderDotActive: { backgroundColor: '#6366F1' },
+  sliderDotEnergy: { backgroundColor: '#6366F1' },
   sliderDotStress: { backgroundColor: '#EF4444' },
-  sliderText: { fontSize: 16, fontWeight: '600', color: '#FFF' },
+  sliderText: { fontSize: 16, fontWeight: '700', color: '#9CA3AF' },
+  sliderTextActive: { color: '#FFF' },
   noteInput: {
-    backgroundColor: '#FFF',
-    borderRadius: 12,
-    padding: 16,
-    fontSize: 16,
-    height: 100,
+    fontSize: 15,
+    color: '#1F2937',
+    height: 80,
     textAlignVertical: 'top',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    marginBottom: 24,
   },
   submitButton: {
-    backgroundColor: '#6366F1',
     paddingVertical: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
   },
-  submitText: { fontSize: 18, fontWeight: '700', color: '#FFF' },
+  submitText: { fontSize: 17, fontWeight: '800', color: '#FFF', letterSpacing: 0.3 },
 });

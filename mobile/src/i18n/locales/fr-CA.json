@@ -29,7 +29,8 @@
   },
   "habits": {
     "title": "Mes habitudes",
-    "empty": "Aucune habitude encore. Ajoute-en une!",
+    "empty": "Aucune habitude encore",
+    "emptySubtitle": "Commence par ajouter une habitude qui compte pour toi. Même petite, elle peut changer ta routine!",
     "add": "Nouvelle habitude",
     "complete": "Compléter",
     "completed": "Complétée!",
@@ -76,7 +77,8 @@
     "insights": "Découvertes",
     "moodTrend": "Tendance d'humeur",
     "topHabit": "Habitude la plus constante",
-    "correlation": "{{habit1}} améliore ton {{habit2}}"
+    "correlation": "{{habit1}} améliore ton {{habit2}}",
+    "insightsHint": "Continue à compléter tes habitudes pour débloquer plus de découvertes IA"
   },
   "mood": {
     "title": "Comment tu te sens?",
@@ -97,6 +99,8 @@
     "language": "Langue",
     "subscription": "Abonnement",
     "currentPlan": "Plan actuel: {{plan}}",
+    "general": "Général",
+    "preferences": "Préférences",
     "about": "À propos",
     "logout": "Se déconnecter",
     "winterMode": "Mode hiver",
