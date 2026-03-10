@@ -1,0 +1,124 @@
+{
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "done": "Terminé",
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "retry": "Réessayer",
+    "upgrade": "Passer à Pro",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "thisWeek": "Cette semaine",
+    "streak": "Série",
+    "days": "jours"
+  },
+  "onboarding": {
+    "welcome": "Bienvenue sur HabitFlow",
+    "subtitle": "Ton coach d'habitudes intelligent",
+    "step1Title": "Choisis tes habitudes",
+    "step1Desc": "Commence avec 3 habitudes qui comptent pour toi",
+    "step2Title": "Reçois des nudges intelligents",
+    "step2Desc": "Notre IA trouve le moment parfait pour chaque habitude",
+    "step3Title": "Suis tes progrès",
+    "step3Desc": "Découvre les patterns qui t'aident à réussir",
+    "getStarted": "Commencer",
+    "skip": "Passer"
+  },
+  "habits": {
+    "title": "Mes habitudes",
+    "empty": "Aucune habitude encore. Ajoute-en une!",
+    "add": "Nouvelle habitude",
+    "complete": "Compléter",
+    "completed": "Complétée!",
+    "streakDays": "{{count}} jour de suite",
+    "streakDays_plural": "{{count}} jours de suite",
+    "bestStreak": "Meilleure série: {{count}} jours",
+    "form": {
+      "name": "Nom de l'habitude",
+      "namePlaceholder": "Ex: Méditer 10 minutes",
+      "description": "Description (optionnel)",
+      "category": "Catégorie",
+      "frequency": "Fréquence",
+      "preferredTime": "Heure préférée",
+      "smartNudge": "Nudge intelligent",
+      "smartNudgeDesc": "L'IA choisit le meilleur moment pour toi",
+      "icon": "Icône",
+      "color": "Couleur"
+    },
+    "categories": {
+      "HEALTH": "Santé",
+      "FITNESS": "Exercice",
+      "NUTRITION": "Nutrition",
+      "MINDFULNESS": "Pleine conscience",
+      "PRODUCTIVITY": "Productivité",
+      "LEARNING": "Apprentissage",
+      "SOCIAL": "Social",
+      "CREATIVITY": "Créativité",
+      "FINANCE": "Finances",
+      "CUSTOM": "Personnalisé"
+    },
+    "frequencies": {
+      "DAILY": "Tous les jours",
+      "WEEKDAYS": "Jours de semaine",
+      "WEEKENDS": "Fins de semaine",
+      "CUSTOM_DAYS": "Jours choisis",
+      "TIMES_PER_WEEK": "X fois par semaine"
+    }
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "todayProgress": "Progrès d'aujourd'hui",
+    "completedOf": "{{completed}} sur {{total}}",
+    "weeklyOverview": "Aperçu de la semaine",
+    "insights": "Découvertes",
+    "moodTrend": "Tendance d'humeur",
+    "topHabit": "Habitude la plus constante",
+    "correlation": "{{habit1}} améliore ton {{habit2}}"
+  },
+  "mood": {
+    "title": "Comment tu te sens?",
+    "terrible": "Terrible",
+    "bad": "Pas fort",
+    "okay": "Correct",
+    "good": "Bien",
+    "amazing": "Super!",
+    "energy": "Niveau d'énergie",
+    "stress": "Niveau de stress",
+    "note": "Note (optionnel)",
+    "logged": "Humeur enregistrée!"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "profile": "Profil",
+    "notifications": "Notifications",
+    "language": "Langue",
+    "subscription": "Abonnement",
+    "currentPlan": "Plan actuel: {{plan}}",
+    "about": "À propos",
+    "logout": "Se déconnecter",
+    "winterMode": "Mode hiver",
+    "winterModeDesc": "Adapte les habitudes pour l'hiver québécois"
+  },
+  "subscription": {
+    "free": "Gratuit",
+    "pro": "Pro",
+    "premium": "Premium",
+    "freeDesc": "3 habitudes, rappels de base",
+    "proDesc": "Habitudes illimitées, nudges IA, analytiques",
+    "premiumDesc": "Tout + humeur, coaching, corrélations",
+    "perMonth": "{{price}}/mois",
+    "subscribe": "S'abonner",
+    "current": "Plan actuel"
+  },
+  "nudge": {
+    "smartTitle": "Le bon moment!",
+    "smartBody": "T'as 15 minutes de libre. Parfait pour {{habit}}!",
+    "streakTitle": "Ta série est en jeu!",
+    "streakBody": "T'as {{count}} jours de suite pour {{habit}}. Lâche pas!",
+    "correlationTitle": "Le savais-tu?",
+    "correlationBody": "Tu dors {{minutes}} min de plus les jours où tu fais {{habit}}"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "done": "Done",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "upgrade": "Upgrade to Pro",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "thisWeek": "This week",
+    "streak": "Streak",
+    "days": "days"
+  },
+  "onboarding": {
+    "welcome": "Welcome to HabitFlow",
+    "subtitle": "Your smart habit coach",
+    "step1Title": "Choose your habits",
+    "step1Desc": "Start with 3 habits that matter to you",
+    "step2Title": "Get smart nudges",
+    "step2Desc": "Our AI finds the perfect moment for each habit",
+    "step3Title": "Track your progress",
+    "step3Desc": "Discover patterns that help you succeed",
+    "getStarted": "Get Started",
+    "skip": "Skip"
+  },
+  "habits": {
+    "title": "My Habits",
+    "empty": "No habits yet. Add your first one!",
+    "add": "New Habit",
+    "complete": "Complete",
+    "completed": "Completed!",
+    "streakDays": "{{count}} day streak",
+    "streakDays_plural": "{{count}} day streak",
+    "bestStreak": "Best streak: {{count}} days",
+    "form": {
+      "name": "Habit name",
+      "namePlaceholder": "e.g., Meditate 10 minutes",
+      "description": "Description (optional)",
+      "category": "Category",
+      "frequency": "Frequency",
+      "preferredTime": "Preferred time",
+      "smartNudge": "Smart nudge",
+      "smartNudgeDesc": "AI picks the best time for you",
+      "icon": "Icon",
+      "color": "Color"
+    },
+    "categories": {
+      "HEALTH": "Health",
+      "FITNESS": "Fitness",
+      "NUTRITION": "Nutrition",
+      "MINDFULNESS": "Mindfulness",
+      "PRODUCTIVITY": "Productivity",
+      "LEARNING": "Learning",
+      "SOCIAL": "Social",
+      "CREATIVITY": "Creativity",
+      "FINANCE": "Finance",
+      "CUSTOM": "Custom"
+    },
+    "frequencies": {
+      "DAILY": "Every day",
+      "WEEKDAYS": "Weekdays",
+      "WEEKENDS": "Weekends",
+      "CUSTOM_DAYS": "Custom days",
+      "TIMES_PER_WEEK": "X times per week"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "todayProgress": "Today's Progress",
+    "completedOf": "{{completed}} of {{total}}",
+    "weeklyOverview": "Weekly Overview",
+    "insights": "Insights",
+    "moodTrend": "Mood Trend",
+    "topHabit": "Most Consistent Habit",
+    "correlation": "{{habit1}} improves your {{habit2}}"
+  },
+  "mood": {
+    "title": "How are you feeling?",
+    "terrible": "Terrible",
+    "bad": "Not great",
+    "okay": "Okay",
+    "good": "Good",
+    "amazing": "Amazing!",
+    "energy": "Energy level",
+    "stress": "Stress level",
+    "note": "Note (optional)",
+    "logged": "Mood logged!"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "notifications": "Notifications",
+    "language": "Language",
+    "subscription": "Subscription",
+    "currentPlan": "Current plan: {{plan}}",
+    "about": "About",
+    "logout": "Log out",
+    "winterMode": "Winter mode",
+    "winterModeDesc": "Adapts habits for Quebec winter"
+  },
+  "subscription": {
+    "free": "Free",
+    "pro": "Pro",
+    "premium": "Premium",
+    "freeDesc": "3 habits, basic reminders",
+    "proDesc": "Unlimited habits, AI nudges, analytics",
+    "premiumDesc": "Everything + mood, coaching, correlations",
+    "perMonth": "{{price}}/mo",
+    "subscribe": "Subscribe",
+    "current": "Current plan"
+  },
+  "nudge": {
+    "smartTitle": "Perfect timing!",
+    "smartBody": "You have 15 free minutes. Great time for {{habit}}!",
+    "streakTitle": "Your streak is at risk!",
+    "streakBody": "You have a {{count}}-day streak for {{habit}}. Keep going!",
+    "correlationTitle": "Did you know?",
+    "correlationBody": "You sleep {{minutes}} min better on days you do {{habit}}"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "HabitFlow",
+    "slug": "habitflow",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#6366F1"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.habitflow.app",
+      "infoPlist": {
+        "NSMotionUsageDescription": "HabitFlow uses motion data to detect the best moment for habit nudges."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6366F1"
+      },
+      "package": "com.habitflow.app"
+    },
+    "plugins": [
+      "expo-notifications",
+      "expo-sensors",
+      "expo-localization"
+    ]
+  }
+}
